@@ -1,0 +1,37 @@
+﻿@page "/login"
+@inject AuthService AuthService
+@inject NavigationManager Nav
+
+<h3>Connexion</h3>
+
+<input @bind="username" placeholder="Nom d'utilisateur" />
+
+<input @bind="password"
+       type="password"
+       placeholder="Mot de passe" />
+
+<button @onclick="LoginClick">Connexion</button>
+
+<p class="text-danger">@error</p>
+
+@code {
+    string username = string.Empty;
+    string password = string.Empty;
+    string error = string.Empty;
+
+    async Task LoginClick()
+    {
+        error = string.Empty;
+
+        var success = await AuthService.Login(username, password);
+
+        if (success)
+        {
+            Nav.NavigateTo("/");
+        }
+        else
+        {
+            error = "Nom d'utilisateur ou mot de passe incorrect.";
+        }
+    }
+}

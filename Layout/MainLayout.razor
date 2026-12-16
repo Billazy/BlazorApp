@@ -1,0 +1,32 @@
+﻿@inherits LayoutComponentBase
+@inject AuthService AuthService
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <AuthorizeView>
+                <NotAuthorized>
+                    <a href="login">Connexion</a>
+                </NotAuthorized>
+                <Authorized>
+                    @context.User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value)
+                    <a @onclick="Logout">Déconnexion</a>
+                </Authorized>
+            </AuthorizeView>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+@code {
+    private async Task Logout()
+    {
+        await AuthService.Logout();
+    }
+}
